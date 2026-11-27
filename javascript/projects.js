@@ -68,7 +68,7 @@ var PROJECTS = [
     kanji: "宝",
     photos: [PROJECT_IMAGES.relic1],
     links: [
-      { label: "Site Em Desenvolvimento", href: "#projects" }
+      { label: "Site Em Desenvolvimento", href: "https://github.com/ryangs22/RELIC" }
     ],
   },
   {
