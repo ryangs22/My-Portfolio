@@ -504,32 +504,37 @@
 .profile-bento-code {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-start;
-  padding: 14px 16px;
-  overflow: hidden;
+  gap: 3px;
 }
 
 .profile-bento-code .code-icon {
   color: var(--profile-red);
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.profile-bento-code pre {
-  margin: 0;
+.profile-bento-code .code-block {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(11px, 0.95vw, 13px);
+  line-height: 1.5;
+  color: var(--profile-muted);
+  text-align: left;
 }
 
-.profile-bento-code code {
+.profile-bento-code .code-line {
   display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: clamp(10px, 0.85vw, 12.5px);
-  line-height: 1.45;
-  color: var(--profile-muted);
-  white-space: pre;
-  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.profile-bento-code .code-indent {
+  padding-left: 1.25em;
 }
 
 @media (max-width: 991px) {
@@ -631,6 +636,10 @@
     height: 40px;
     font-size: 19px;
   } 
+  .profile-bento-code .code-block {
+    font-size: 11px;
+    line-height: 1.45;
+  }
 }
 
 /* ---------- Marquee ---------- */
