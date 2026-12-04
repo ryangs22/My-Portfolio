@@ -221,10 +221,11 @@ function generateMobileGalleryHTML(project) {
 
 function ensureMobilePhoto(index) {
   var slide = showcaseElement.querySelector(".profile-gallery-slide");
-  if (!slide || slide.querySelector('[data-p="' + index + '"]')) return;
+  if (!slide) return;
+  var existing = slide.querySelector('[data-p="' + index + '"]');
+  if (existing) return;
   var img = createPhotoElement(PROJECTS[globalProjectIndex], index, false);
   slide.appendChild(img);
-  void img.offsetWidth;
 }
 
 function renderMobileMedia(animDirection) {
@@ -242,9 +243,26 @@ function renderMobileMedia(animDirection) {
 
   var imgs = media.querySelectorAll(".profile-gallery-img");
   for (var i = 0; i < imgs.length; i++) {
-    var on = Number(imgs[i].dataset.p) === mobileGalleryIndex;
-    imgs[i].style.opacity = on ? "1" : "0";
-    imgs[i].style.pointerEvents = on ? "auto" : "none";
+    var img = imgs[i];
+    var on = Number(img.dataset.p) === mobileGalleryIndex;
+    img.dataset.active = on ? "1" : "0";
+    img.style.pointerEvents = on ? "auto" : "none";
+
+    if (on) {
+      if (img.complete) {
+        img.style.opacity = "1";
+      } else {
+        (function (targetImg) {
+          var reveal = function () {
+            if (targetImg.dataset.active === "1") targetImg.style.opacity = "1";
+          };
+          if (targetImg.decode) targetImg.decode().then(reveal, reveal);
+          else targetImg.onload = reveal;
+        })(img);
+      }
+    } else {
+      img.style.opacity = "0";
+    }
   }
 
   var dots = media.querySelectorAll(".profile-dot");
@@ -294,6 +312,8 @@ function renderMobileProject() {
     '<span class="profile-showcase-kanji" aria-hidden="true">' + project.kanji + '</span>';
 
   renderMobileMedia(0);
+  var mobSlide = showcaseElement.querySelector(".profile-gallery-slide");
+  prerenderAllPhotos(mobSlide, project);
 
   showcaseElement.classList.remove("from-left", "from-right");
   void showcaseElement.offsetWidth;
@@ -392,9 +412,36 @@ function createPhotoElement(project, photoIndex, visible) {
   img.decoding = "async";
   img.draggable = false;
   img.dataset.p = photoIndex;
-  img.style.cssText = IMG_STYLE + "opacity:" + (visible ? 1 : 0) + ";pointer-events:" + (visible ? "auto" : "none") + ";";
+  img.style.cssText = IMG_STYLE + "opacity:0;pointer-events:" + (visible ? "auto" : "none") + ";";
   img.src = project.photos[photoIndex];
+
+  if (visible) {
+    var show = function () {
+      requestAnimationFrame(function () {
+        if (img.dataset.active === "1") img.style.opacity = "1";
+      });
+    };
+    img.dataset.active = "1";
+    if (img.complete) {
+      show();
+    } else if (img.decode) {
+      img.decode().then(show, show);
+    } else {
+      img.onload = show;
+    }
+  }
   return img;
+}
+
+// Pré-renderiza todas as fotos do projeto atual no DOM (invisíveis, já decodificadas)
+function prerenderAllPhotos(containerSlide, project) {
+  if (!containerSlide || !project) return;
+  for (var i = 1; i < project.photos.length; i++) {
+    if (!containerSlide.querySelector('[data-p="' + i + '"]')) {
+      var img = createPhotoElement(project, i, false);
+      containerSlide.appendChild(img);
+    }
+  }
 }
 
 function ensureStagePhoto(photoIndex) {
@@ -487,6 +534,9 @@ function fillStage(index) {
   stageGalleryIndex = 0;
   stageCard.querySelector(".profile-card-content").innerHTML = generateStageHTML(PROJECTS[index]);
   stageCard.classList.remove("is-settled");
+
+  var desktopSlide = stageCard.querySelector(".profile-gallery-slide");
+  prerenderAllPhotos(desktopSlide, PROJECTS[index]);
 }
 
 function renderStageGallery() {
@@ -502,27 +552,32 @@ function renderStageGallery() {
 
   var imgs = stageCard.querySelectorAll(".profile-gallery-img");
   for (var i = 0; i < imgs.length; i++) {
-    var on = Number(imgs[i].dataset.p) === active;
-    imgs[i].style.opacity = on ? "1" : "0";
-    imgs[i].style.pointerEvents = on ? "auto" : "none";
+    var img = imgs[i];
+    var on = Number(img.dataset.p) === active;
+    img.dataset.active = on ? "1" : "0";
+    img.style.pointerEvents = on ? "auto" : "none";
+
+    if (on) {
+      if (img.complete) {
+        img.style.opacity = "1";
+      } else {
+        (function (targetImg) {
+          var reveal = function () {
+            if (targetImg.dataset.active === "1") targetImg.style.opacity = "1";
+          };
+          if (targetImg.decode) targetImg.decode().then(reveal, reveal);
+          else targetImg.onload = reveal;
+        })(img);
+      }
+    } else {
+      img.style.opacity = "0";
+    }
   }
 
   var dots = stageCard.querySelectorAll(".profile-dot");
   for (var d = 0; d < dots.length; d++) {
     dots[d].classList.toggle("active", d === active);
   }
-
-  if (total > 1) {
-    var next = (active + 1) % total;
-    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
-    idle(function () { if (stageCard) ensureStagePhoto(next); });
-  }
-}
-
-function stepStageGallery(d) {
-  var total = PROJECTS[renderedIndex].photos.length;
-  stageGalleryIndex = (stageGalleryIndex + d + total) % total;
-  renderStageGallery();
 }
 
 /* ---------- Animações do card ---------- */
@@ -738,6 +793,12 @@ if (profileDeckElement) {
       renderStageGallery();
     }
   });
+
+  function stepStageGallery(d) {
+  var total = PROJECTS[renderedIndex].photos.length;
+  stageGalleryIndex = (stageGalleryIndex + d + total) % total;
+  renderStageGallery();
+}
 
   var dragStartX = null, dragStartY = null;
 

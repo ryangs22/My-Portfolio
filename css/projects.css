@@ -545,7 +545,6 @@
 
 @media (hover: none), (max-width: 760px) {
   .profile-gradient-text { 
-    animation: none; 
     background-size: 100% 100%; 
   }
   .profile-progress,
