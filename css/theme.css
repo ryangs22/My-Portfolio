@@ -543,6 +543,68 @@ html.theme-fade * {
     box-shadow 0.45s ease !important;
 }
 
+/* Evita que transitions CSS congelem ícones no meio do caminho durante o print do View Transition */
+html.is-theme-switching *,
+html.is-theme-switching *::before,
+html.is-theme-switching *::after {
+  transition: none !important;
+}
+
+/* Isola o botão de tema acima da onda de pintura e anima a troca sol/lua */
+.theme-toggle--pill {
+  view-transition-name: theme-toggle;
+}
+
+@media (max-width: 991px) {
+  .theme-toggle--pill {
+    view-transition-name: none;
+  }
+
+  .theme-toggle--side {
+    view-transition-name: theme-toggle;
+  }
+}
+
+::view-transition-group(theme-toggle) {
+  z-index: 3;
+}
+
+::view-transition-old(theme-toggle),
+::view-transition-new(theme-toggle) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+::view-transition-old(theme-toggle) {
+  animation-name: theme-btn-out;
+}
+
+::view-transition-new(theme-toggle) {
+  animation-name: theme-btn-in;
+}
+
+@keyframes theme-btn-out {
+  from {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(110deg) scale(0.4);
+  }
+}
+
+@keyframes theme-btn-in {
+  from {
+    opacity: 0;
+    transform: rotate(-110deg) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

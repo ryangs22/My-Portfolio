@@ -63,9 +63,11 @@
     }
 
     busy = true;
+    root.classList.add('is-theme-switching');
     root.dataset.paint = next === 'light' ? 'fwd' : 'rev'; // ida: cima-esquerda -> baixo-direita | volta: o contrário
     const vt = document.startViewTransition(() => apply(next));
     vt.finished.finally(() => {
+      root.classList.remove('is-theme-switching');
       delete root.dataset.paint;
       busy = false;
     });
