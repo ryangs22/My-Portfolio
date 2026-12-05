@@ -511,12 +511,12 @@ body {
 }
 
 .dragon-bg.ready {
-    opacity: 0.27;
+    opacity: 0.13;
 }
 
 @media (max-width: 1100px) {
     .dragon-bg.ready {
-        opacity: 0.2;
+        opacity: 0.1;
     }
 }
 
