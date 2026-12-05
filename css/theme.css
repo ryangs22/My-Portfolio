@@ -217,6 +217,19 @@ html[data-theme="light"] .theme-toggle--side {
   box-shadow: 0 10px 30px rgba(80, 40, 28, 0.2);
 }
 
+html[data-theme="light"] .profile-pill .theme-toggle {
+  color: var(--profile-text, #140a0c);
+}
+
+html[data-theme="light"] .profile-pill .theme-toggle .icon-moon {
+  stroke: currentColor;
+}
+
+html[data-theme="light"] .profile-pill .theme-toggle:hover {
+  background: var(--profile-red, #ef233c);
+  color: #fff;
+}
+
 /* ---- Fundo animado ---- */
 html[data-theme="light"] .profile-blob {
   opacity: 0.13;
