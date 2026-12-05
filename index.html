@@ -4,31 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Ryan Gabriel da Silva Sales" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2305060f'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23ff1744'%3E%E9%BE%8D%3C/text%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#050507" />
     <title>Ryan Portfolio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2305060f'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23ff1744'%3E%E9%BE%8D%3C/text%3E%3C/svg%3E"
+    />
+
+    <script>
+      if ("IntersectionObserver" in window) {
+        document.documentElement.className += " has-io";
+      }
+    </script>
+    <script>
+      try {
+        if (localStorage.getItem("rgs-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch (e) {}
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
-    <script>if ("IntersectionObserver" in window) document.documentElement.className += " has-io";</script>
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/@icon/devicons/devicons.css">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Shippori+Mincho:wght@600;800&display=swap"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/@icon/devicons/devicons.css" />
+>
     <link rel="stylesheet" href="css/base.css?v=2" />
     <link rel="stylesheet" href="css/layout.css?v=2" />
     <link rel="stylesheet" href="css/projects.css?v=2" />
     <link rel="stylesheet" href="css/performance.css?v=2" />
+    <link rel="stylesheet" href="css/theme.css?v=1" />
   </head>
 
   <body>
-    <!-- Dentro de <div class="portfolio">, logo DEPOIS do bloco <div class="profile-background-layer"> ... </div>
-     (e remova o <div class="dragon-bg"> que está antes do .portfolio) -->
-    <div class="dragon-bg" id="dragon-bg" aria-hidden="true">
-      <img class="dragon-seg" data-seg="head"  src="public/images/dragao-head.webp"    alt="" decoding="async">
-      <img class="dragon-seg" data-seg="a"     src="public/images/dragao-corpo-a.webp" alt="" decoding="async">
-      <img class="dragon-seg" data-seg="b"     src="public/images/dragao-corpo-b.webp" alt="" decoding="async">
-      <img class="dragon-seg" data-seg="tail"  src="public/images/dragao-cauda.webp"   alt="" decoding="async">
-    </div>
-
     <div class="portfolio">
       <!-- Fundo animado -->
       <div class="profile-background-layer" aria-hidden="true">
@@ -36,6 +49,14 @@
         <div class="profile-blob profile-blob-2"></div>
         <div class="profile-blob profile-blob-3"></div>
         <div class="profile-grid-overlay"></div>
+      </div>
+
+      <!-- Dragão de fundo -->
+      <div class="dragon-bg" id="dragon-bg" aria-hidden="true">
+        <img class="dragon-seg" data-seg="head" src="public/images/dragao-head.webp" alt="" decoding="async" />
+        <img class="dragon-seg" data-seg="a" src="public/images/dragao-corpo-a.webp" alt="" decoding="async" />
+        <img class="dragon-seg" data-seg="b" src="public/images/dragao-corpo-b.webp" alt="" decoding="async" />
+        <img class="dragon-seg" data-seg="tail" src="public/images/dragao-cauda.webp" alt="" decoding="async" />
       </div>
 
       <div class="profile-cursor-glow" id="profile-cursor-glow" aria-hidden="true"></div>
@@ -52,11 +73,84 @@
           <a href="#projects" class="profile-pill-link" data-id="projects">Projetos</a>
         </nav>
 
+        <button
+          type="button"
+          class="theme-toggle theme-toggle--pill js-theme-toggle"
+          aria-label="Ativar modo claro"
+          aria-pressed="false"
+        >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
         <a href="#contact" class="profile-pill-contact">Contato</a>
 
         <button class="profile-pill-menu-button" id="profile-menu-button" aria-label="Menu" aria-expanded="false">
-          <svg class="icon-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          <svg class="icon-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16" />
+            <path d="M4 12h16" />
+            <path d="M4 18h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="theme-toggle theme-toggle--side js-theme-toggle"
+          aria-label="Ativar modo claro"
+          aria-pressed="false"
+        >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
         </button>
       </header>
 
@@ -102,10 +196,18 @@
               </div>
 
               <div class="profile-social h-anim" style="animation-delay: 0.85s">
-                <a href="https://github.com/ryangs22" target="_blank" rel="noreferrer" style="animation-delay: 0s" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-                <a href="https://www.linkedin.com/in/ryangabrielss22/" target="_blank" rel="noreferrer" style="animation-delay: 0.3s" aria-label="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
-                <a href="https://www.instagram.com/ryangsilva__/" target="_blank" rel="noreferrer" style="animation-delay: 0.6s" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i></a>
-                <a href="https://wa.me/5582993400909" target="_blank" rel="noreferrer" style="animation-delay: 0.9s" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
+                <a href="https://github.com/ryangs22" target="_blank" rel="noreferrer" style="animation-delay: 0s" aria-label="GitHub">
+                  <i class="bx bxl-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/ryangabrielss22/" target="_blank" rel="noreferrer" style="animation-delay: 0.3s" aria-label="LinkedIn">
+                  <i class="bx bxl-linkedin-square"></i>
+                </a>
+                <a href="https://www.instagram.com/ryangsilva__/" target="_blank" rel="noreferrer" style="animation-delay: 0.6s" aria-label="Instagram">
+                  <i class="bx bxl-instagram-alt"></i>
+                </a>
+                <a href="https://wa.me/5582993400909" target="_blank" rel="noreferrer" style="animation-delay: 0.9s" aria-label="WhatsApp">
+                  <i class="bx bxl-whatsapp"></i>
+                </a>
               </div>
             </div>
 
@@ -116,21 +218,30 @@
                 </div>
 
                 <div class="profile-bento-card profile-bento-info h-anim" style="animation-delay: 0.43s">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                  </svg>
                   <span>int projects[10];</span>
                   <small>sites &amp;&amp; algoritmos deployed || in construction</small>
                 </div>
 
                 <div class="profile-bento-card profile-bento-info h-anim" style="animation-delay: 0.56s">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                    <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                    <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                  </svg>
                   <span>class Full Stack</span>
                   <small>extends Developer implements Innovation</small>
                 </div>
 
                 <div class="profile-bento-card profile-bento-info h-anim" style="animation-delay: 0.69s">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0 0-1.844L12.293 5.09a2 2 0 0 0-1.896 0L1.58 9.078a1 1 0 0 0 0 1.844l2.916 1.333v4.05a2 2 0 0 0 .781 1.577C6.988 19.12 9.298 20 11.998 20h.004c2.71-.008 5.023-.885 6.725-2.16a2 2 0 0 0 .775-1.572v-4.05z" /><path d="m22 10-10.6 5.2a2 2 0 0 1-1.689 0L2 10" /></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.42 10.922a1 1 0 0 0 0-1.844L12.293 5.09a2 2 0 0 0-1.896 0L1.58 9.078a1 1 0 0 0 0 1.844l2.916 1.333v4.05a2 2 0 0 0 .781 1.577C6.988 19.12 9.298 20 11.998 20h.004c2.71-.008 5.023-.885 6.725-2.16a2 2 0 0 0 .775-1.572v-4.05z" />
+                    <path d="m22 10-10.6 5.2a2 2 0 0 1-1.689 0L2 10" />
+                  </svg>
                   <span>Failure?: Try;</span>
-                  <small>Engenharia de Computação (UFAL) &amp;&amp; Sistemas de Informação </small>
+                  <small>Engenharia de Computação (UFAL) &amp;&amp; Sistemas de Informação</small>
                 </div>
 
                 <div class="profile-bento-card profile-bento-code h-anim" style="animation-delay: 0.82s">
@@ -198,7 +309,7 @@
             <div class="reveal">
               <span class="profile-eyebrow">001 — Sobre Mim</span>
               <h2 class="profile-section-title profile-about-title">
-                Quem Eu <span class="profile-gradient-text"> Sou</span> ?
+                Quem Eu <span class="profile-gradient-text">Sou</span> ?
                 <span class="profile-heading-seal">龍</span>
               </h2>
             </div>
@@ -207,7 +318,7 @@
               <div class="profile-about-card">
                 <div class="profile-about-text">
                   <p>
-                    Sou estudante de <span class="profile-gradient-text">Engenharia de Computação</span> pela UFAL - Universidade Federal de Alagoas e <span class="profile-gradient-text">Sistemas da Informação</span> em trajetória para me tornar um <span class="profile-gradient-text">Desenvolvedor Full Stack</span>. Minha base técnica é sólida em <span class="profile-gradient-text">C</span>, linguagem que me proporcionou um entendimento profundo sobre lógica de programação, estruturas de dados e eficiência computacional. Atualmente, atuo no desenvolvimento front-end com <span class="profile-gradient-text">HTML</span>, <span class="profile-gradient-text">CSS</span>, <span class="profile-gradient-text">Tailwind</span>, <span class="profile-gradient-text">Javascript</span>,  <span class="profile-gradient-text">TypeScript</span> e <span class="profile-gradient-text">React</span>, criando interfaces intuitivas, responsivas e centradas na experiência do usuário. Paralelamente, estou ampliando minha expertise para o back-end com <span class="profile-gradient-text">Node.Js</span> e análise de dados com <span class="profile-gradient-text">Python</span>. Mais do que dominar linguagens, meu objetivo é utilizar a tecnologia como uma ferramenta para <span class="profile-gradient-text">inovação e solução de problemas reais</span>. Acredito no poder da programação para automatizar tarefas cotidianas, aumentando a eficiência e reduzindo erros operacionais além de desenvolver softwares/aplicações web que simplifiquem processos complexos, conectem pessoas e gerem valor tangível para negócios e para a sociedade. Meu foco atual está no desenvolvimento de sites e softwares, além de análise de dados, com a ambição futura de expandir meus conhecimentos para o ecossistema mobile, integrando todas as camadas da tecnologia para criar soluções completas e inovadoras para o dia a dia.
+                    Sou estudante de <span class="profile-gradient-text">Engenharia de Computação</span> pela UFAL - Universidade Federal de Alagoas e <span class="profile-gradient-text">Sistemas da Informação</span> em trajetória para me tornar um <span class="profile-gradient-text">Desenvolvedor Full Stack</span>. Minha base técnica é sólida em <span class="profile-gradient-text">C</span>, linguagem que me proporcionou um entendimento profundo sobre lógica de programação, estruturas de dados e eficiência computacional. Atualmente, atuo no desenvolvimento front-end com <span class="profile-gradient-text">HTML</span>, <span class="profile-gradient-text">CSS</span>, <span class="profile-gradient-text">Tailwind</span>, <span class="profile-gradient-text">Javascript</span>, <span class="profile-gradient-text">TypeScript</span> e <span class="profile-gradient-text">React</span>, criando interfaces intuitivas, responsivas e centradas na experiência do usuário. Paralelamente, estou ampliando minha expertise para o back-end com <span class="profile-gradient-text">Node.Js</span> e análise de dados com <span class="profile-gradient-text">Python</span>. Mais do que dominar linguagens, meu objetivo é utilizar a tecnologia como uma ferramenta para <span class="profile-gradient-text">inovação e solução de problemas reais</span>. Acredito no poder da programação para automatizar tarefas cotidianas, aumentando a eficiência e reduzindo erros operacionais além de desenvolver softwares/aplicações web que simplifiquem processos complexos, conectem pessoas e gerem valor tangível para negócios e para a sociedade. Meu foco atual está no desenvolvimento de sites e softwares, além de análise de dados, com a ambição futura de expandir meus conhecimentos para o ecossistema mobile, integrando todas as camadas da tecnologia para criar soluções completas e inovadoras para o dia a dia.
                   </p>
                 </div>
                 <a href="#projects" class="profile-button">Conheça meus Projetos</a>
@@ -240,15 +351,16 @@
                   <!-- SVG CSS3 -->
                   <svg class="profile-svg-icon profile-svg-css" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600" style="animation-delay: 0.4s">
                     <g clip-path="url(#devicon-css-1-a)">
-                      <path fill="#639" d="M0 0h504a96 96 0 0 1 96 96v408a96 96 0 0 1-96 96H96a96 96 0 0 1-96-96z"/>
-                      <path fill="#fff" d="M214.9 552c-38.6 0-62.4-21.7-61.7-61.7v-101q0-30.4 17.8-46.2c21.3-20.5 70.7-21.7 91.5.3 12.9 11.4 17.7 34.5 16.6 56.1h-44.2c.3-8.5-.2-21.3-5.2-26.2-6.4-8.7-23.6-7.7-28.1 1.4a46 46 0 0 0-4.2 22v87.7q0 27.6 19.2 28 9 0 13.6-6.6c4.3-5.1 5-16.5 4.6-24.8H279c3 42-21.8 71.5-64 71m140.4 0c-42.7.6-61.8-29.8-60.6-71h41.7c-1.1 18 5 34.3 19.8 33.2q9.9 0 14-6.2c5-7.6 6-29.4-1.3-37.8-5.1-8.2-23.4-15.3-33.1-20.2a72 72 0 0 1-29.9-23.5c-13.7-20.2-12.4-64.5 6.9-82.5 18.7-22.1 67.5-23.1 86.2-.4 11.6 11.7 16.6 34.7 15.7 56h-40.3c.4-8.8-.4-22.9-3.8-28q-3.6-6.5-13.5-6.5-17.6 0-17.6 21c.1 15 6 21.1 19.5 27.4 17.5 6.8 39.8 18.4 48 32.5 24 43 7.5 108.5-51.7 106m134.8 0c-42.7.6-61.8-29.8-60.6-71h41.8c-1.2 18 5 34.3 19.8 33.2q9.9 0 13.9-6.2c5-7.6 6-29.4-1.3-37.8-5-8.2-23.4-15.3-33-20.2a72 72 0 0 1-29.9-23.5c-13.7-20.2-12.4-64.5 6.8-82.5 18.7-22.1 67.6-23.1 86.3-.4 11.5 11.7 16.6 34.7 15.6 56h-40.2c.3-8.8-.5-22.9-3.9-28q-3.5-6.5-13.4-6.5-17.7 0-17.6 21c0 15 5.9 21.1 19.4 27.4 17.6 6.8 39.9 18.4 48 32.5 24.1 43 7.6 108.5-51.7 106"/>
+                      <path fill="#639" d="M0 0h504a96 96 0 0 1 96 96v408a96 96 0 0 1-96 96H96a96 96 0 0 1-96-96z" />
+                      <path fill="#fff" d="M214.9 552c-38.6 0-62.4-21.7-61.7-61.7v-101q0-30.4 17.8-46.2c21.3-20.5 70.7-21.7 91.5.3 12.9 11.4 17.7 34.5 16.6 56.1h-44.2c.3-8.5-.2-21.3-5.2-26.2-6.4-8.7-23.6-7.7-28.1 1.4a46 46 0 0 0-4.2 22v87.7q0 27.6 19.2 28 9 0 13.6-6.6c4.3-5.1 5-16.5 4.6-24.8H279c3 42-21.8 71.5-64 71m140.4 0c-42.7.6-61.8-29.8-60.6-71h41.7c-1.1 18 5 34.3 19.8 33.2q9.9 0 14-6.2c5-7.6 6-29.4-1.3-37.8-5.1-8.2-23.4-15.3-33.1-20.2a72 72 0 0 1-29.9-23.5c-13.7-20.2-12.4-64.5 6.9-82.5 18.7-22.1 67.5-23.1 86.2-.4 11.6 11.7 16.6 34.7 15.7 56h-40.3c.4-8.8-.4-22.9-3.8-28q-3.6-6.5-13.5-6.5-17.6 0-17.6 21c.1 15 6 21.1 19.5 27.4 17.5 6.8 39.8 18.4 48 32.5 24 43 7.5 108.5-51.7 106m134.8 0c-42.7.6-61.8-29.8-60.6-71h41.8c-1.2 18 5 34.3 19.8 33.2q9.9 0 13.9-6.2c5-7.6 6-29.4-1.3-37.8-5-8.2-23.4-15.3-33-20.2a72 72 0 0 1-29.9-23.5c-13.7-20.2-12.4-64.5 6.8-82.5 18.7-22.1 67.6-23.1 86.3-.4 11.5 11.7 16.6 34.7 15.6 56h-40.2c.3-8.8-.5-22.9-3.9-28q-3.5-6.5-13.4-6.5-17.7 0-17.6 21c0 15 5.9 21.1 19.4 27.4 17.6 6.8 39.9 18.4 48 32.5 24.1 43 7.6 108.5-51.7 106" />
                     </g>
                     <defs>
                       <clipPath id="devicon-css-1-a">
-                        <path fill="#fff" d="M0 0h600v600H0z"/>
+                        <path fill="#fff" d="M0 0h600v600H0z" />
                       </clipPath>
                     </defs>
                   </svg>
+
                   <i class="devicon-tailwindcss-original colored" style="animation-delay: 0.8s"></i>
                   <i class="devicon-javascript-plain" style="animation-delay: 1.2s"></i>
                   <i class="devicon-typescript-plain colored" style="animation-delay: 1.6s"></i>
@@ -271,26 +383,28 @@
 
                   <!-- SVG Python -->
                   <svg class="profile-svg-icon profile-svg-python" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600" style="animation-delay: 0.4s">
-                    <path fill="url(#devicon-python-2-a)" d="M297.8 1.6c-152.3 0-142.8 66-142.8 66l.2 68.4h145.4v20.6H97.5S0 145.6 0 299.2s85 148.3 85 148.3h50.8v-71.3s-2.7-85.1 83.8-85.1h144.1s81 1.3 81-78.3V81.2S457 1.6 297.8 1.6m-80.1 46a26.1 26.1 0 1 1 0 52.2 26.1 26.1 0 0 1 0-52.2"/>
-                    <path fill="url(#devicon-python-3-b)" d="M302.2 598.4c152.3 0 142.8-66 142.8-66l-.2-68.4H299.4v-20.6h203.1s97.5 11 97.5-142.6-85-148.3-85-148.3h-50.8V224s2.7 85-83.8 85H236.3s-81-1.3-81 78.3v131.6s-12.3 79.6 146.9 79.6m80.1-46a26.1 26.1 0 1 1 0-52.2 26.1 26.1 0 0 1 0 52.2"/>
+                    <path fill="url(#devicon-python-2-a)" d="M297.8 1.6c-152.3 0-142.8 66-142.8 66l.2 68.4h145.4v20.6H97.5S0 145.6 0 299.2s85 148.3 85 148.3h50.8v-71.3s-2.7-85.1 83.8-85.1h144.1s81 1.3 81-78.3V81.2S457 1.6 297.8 1.6m-80.1 46a26.1 26.1 0 1 1 0 52.2 26.1 26.1 0 0 1 0-52.2" />
+                    <path fill="url(#devicon-python-3-b)" d="M302.2 598.4c152.3 0 142.8-66 142.8-66l-.2-68.4H299.4v-20.6h203.1s97.5 11 97.5-142.6-85-148.3-85-148.3h-50.8V224s2.7 85-83.8 85H236.3s-81-1.3-81 78.3v131.6s-12.3 79.6 146.9 79.6m80.1-46a26.1 26.1 0 1 1 0-52.2 26.1 26.1 0 0 1 0 52.2" />
                     <defs>
                       <linearGradient id="devicon-python-2-a" x1="5766.1" x2="35500.2" y1="5370.3" y2="34807.5" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#387EB8"/>
-                        <stop offset="1" stop-color="#366994"/>
+                        <stop stop-color="#387EB8" />
+                        <stop offset="1" stop-color="#366994" />
                       </linearGradient>
                       <linearGradient id="devicon-python-3-b" x1="8665.6" x2="40596.9" y1="9329.5" y2="39514.8" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#FFE052"/>
-                        <stop offset="1" stop-color="#FFC331"/>
+                        <stop stop-color="#FFE052" />
+                        <stop offset="1" stop-color="#FFC331" />
                       </linearGradient>
                     </defs>
                   </svg>
+
                   <i class="devicon-fastapi-plain colored" style="animation-delay: 0.8s"></i>
                   <img class="profile-svg-icon profile-svg-sqlalchemy" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlalchemy/sqlalchemy-original.svg" style="animation-delay: 1.2s" alt="SQLAlchemy" />
-                  
+
                   <!-- SVG NodeJS -->
                   <svg class="profile-svg-icon profile-svg-node" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600" style="animation-delay: 1.6s">
-                    <path fill="#539E43" d="M300 600q-12.4-.2-23.2-6l-73.3-43.6c-11-6-5.5-8.3-2.2-9.4 15-5 17.7-6 33.1-14.9 1.7-1 3.9-.5 5.5.6l56.2 33.6c2.2 1.1 5 1.1 6.7 0L522.7 433q3.3-1.8 3.3-6V172.7c0-2.7-1.1-5-3.3-6L302.7 40c-2.1-1.1-4.9-1.1-6.6 0L76.2 166.7c-2.2 1.1-3.3 3.9-3.3 6.1V427c0 2.2 1.1 5 3.3 6l60 34.8c32.6 16.5 53-2.7 53-22V194.9c0-3.4 2.8-6.7 6.6-6.7H224c3.3 0 6.6 2.8 6.6 6.7v250.8c0 43.5-23.7 68.9-65 68.9-12.7 0-22.6 0-50.7-13.8l-57.9-33a47 47 0 0 1-23.1-40.3V173.4c0-16.6 8.8-32 23.1-40.3L277 5.8a49 49 0 0 1 46.3 0L543 133a47 47 0 0 1 23.1 40.3v254c0 16.6-8.8 32-23.1 40.3L323 595c-7.1 3.3-15.4 5-23.1 5m67.8-174.7c-96.5 0-116.3-44.1-116.3-81.6 0-3.3 2.7-6.6 6.6-6.6h28.7c3.3 0 6 2.2 6 5.5 4.4 29.2 17.1 43.5 75.6 43.5 46.3 0 66.1-10.4 66.1-35.2 0-14.4-5.5-24.9-77.7-32-60.1-6-97.6-19.3-97.6-67.3 0-44.6 37.5-71 100.3-71 70.6 0 105.3 24.2 109.7 77q0 2.6-1.6 5c-1.1 1.2-2.8 2.3-4.4 2.3h-28.7a6.5 6.5 0 0 1-6-5c-6.7-30.3-23.8-40.2-69-40.2-50.7 0-56.7 17.6-56.7 30.8 0 16 7.1 21 75.5 29.8C446 289 478 301.8 478 349.2c-.5 48.5-40.2 76-110.2 76"/>
+                    <path fill="#539E43" d="M300 600q-12.4-.2-23.2-6l-73.3-43.6c-11-6-5.5-8.3-2.2-9.4 15-5 17.7-6 33.1-14.9 1.7-1 3.9-.5 5.5.6l56.2 33.6c2.2 1.1 5 1.1 6.7 0L522.7 433q3.3-1.8 3.3-6V172.7c0-2.7-1.1-5-3.3-6L302.7 40c-2.1-1.1-4.9-1.1-6.6 0L76.2 166.7c-2.2 1.1-3.3 3.9-3.3 6.1V427c0 2.2 1.1 5 3.3 6l60 34.8c32.6 16.5 53-2.7 53-22V194.9c0-3.4 2.8-6.7 6.6-6.7H224c3.3 0 6.6 2.8 6.6 6.7v250.8c0 43.5-23.7 68.9-65 68.9-12.7 0-22.6 0-50.7-13.8l-57.9-33a47 47 0 0 1-23.1-40.3V173.4c0-16.6 8.8-32 23.1-40.3L277 5.8a49 49 0 0 1 46.3 0L543 133a47 47 0 0 1 23.1 40.3v254c0 16.6-8.8 32-23.1 40.3L323 595c-7.1 3.3-15.4 5-23.1 5m67.8-174.7c-96.5 0-116.3-44.1-116.3-81.6 0-3.3 2.7-6.6 6.6-6.6h28.7c3.3 0 6 2.2 6 5.5 4.4 29.2 17.1 43.5 75.6 43.5 46.3 0 66.1-10.4 66.1-35.2 0-14.4-5.5-24.9-77.7-32-60.1-6-97.6-19.3-97.6-67.3 0-44.6 37.5-71 100.3-71 70.6 0 105.3 24.2 109.7 77q0 2.6-1.6 5c-1.1 1.2-2.8 2.3-4.4 2.3h-28.7a6.5 6.5 0 0 1-6-5c-6.7-30.3-23.8-40.2-69-40.2-50.7 0-56.7 17.6-56.7 30.8 0 16 7.1 21 75.5 29.8C446 289 478 301.8 478 349.2c-.5 48.5-40.2 76-110.2 76" />
                   </svg>
+
                   <i class="devicon-express-original" style="animation-delay: 2.0s"></i>
                   <img class="profile-svg-icon profile-svg-sequelize" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sequelize/sequelize-original.svg" style="animation-delay: 2.4s" alt="Sequelize" />
                   <i class="devicon-prisma-original" style="animation-delay: 2.8s"></i>
@@ -314,7 +428,7 @@
                   <img class="profile-svg-icon profile-svg-supabase" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" style="animation-delay: 1.6s" alt="Supabase" />
                   <i class="devicon-vercel-original" style="animation-delay: 2.0s"></i>
                   <i class="devicon-canva-original" style="animation-delay: 2.4s"></i>
-                  
+
                   <!-- SVG WebStorm -->
                   <svg class="profile-svg-icon profile-svg-webstorm" viewBox="0 0 128 128" style="animation-delay: 2.8s">
                     <defs>
@@ -360,17 +474,20 @@
 
             <div class="profile-projects-nav">
               <button class="profile-carousel-arrow" id="profile-prev" aria-label="Projeto anterior">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
               </button>
               <button class="profile-carousel-arrow" id="profile-next" aria-label="Próximo projeto">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
               </button>
               <span class="profile-projects-counter" id="profile-counter"></span>
             </div>
           </div>
 
           <div class="reveal" data-delay="0.15">
-
             <!-- MOBILE: Layout Card Único (com a caixa shell em volta) -->
             <div class="profile-projects-shell" id="mobile-layout-container">
               <div id="profile-showcase" class="profile-showcase"></div>
@@ -393,27 +510,31 @@
             <div class="reveal profile-contact-left">
               <span class="profile-eyebrow">004 — Contato</span>
               <h2 class="profile-section-title">
-               Entre em <span class="profile-gradient-text">contato</span>
+                Entre em <span class="profile-gradient-text">contato</span>
                 <span class="profile-heading-seal">話</span>
               </h2>
               <p class="profile-contact-lead">
-                Quer criar um sistema do zero, construir aplicações web completas, extrair inteligência dos seus dados ou automatizar seus processos com Python? Como desenvolvedor full-stack, atuo desde a arquitetura de software e banco de dados até a análise de dados e criação de interfaces dinâmicas.  Seja para tirar um projeto do papel e transformar sua ideia em código, somar forças no desenvolvimento de um software ou apenas bater um papo sobre tech, mande uma mensagem pelo formulário ou me chame nas redes — respondo o mais rápido possível!
+                Quer criar um sistema do zero, construir aplicações web completas, extrair inteligência dos seus dados ou automatizar seus processos com Python? Como desenvolvedor full-stack, atuo desde a arquitetura de software e banco de dados até a análise de dados e criação de interfaces dinâmicas. Seja para tirar um projeto do papel e transformar sua ideia em código, somar forças no desenvolvimento de um software ou apenas bater um papo sobre tech, mande uma mensagem pelo formulário ou me chame nas redes — respondo o mais rápido possível!
               </p>
               <span class="profile-ryan-tag">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m18 16 4-4-4-4" />
+                  <path d="m6 8-4 4 4 4" />
+                  <path d="m14.5 4-5 16" />
+                </svg>
                 code. learn. repeat.
               </span>
             </div>
 
             <form id="profile-contact-form" class="profile-contact-form reveal" data-delay="0.15" novalidate>
-            <div class="input-areas">
-              <div class="profile-input-row">
-                <input class="profile-input" type="text" name="nome" placeholder="Nome Completo" />
-                <input class="profile-input" type="email" name="email" placeholder="Email" />
+              <div class="input-areas">
+                <div class="profile-input-row">
+                  <input class="profile-input" type="text" name="nome" placeholder="Nome Completo" />
+                  <input class="profile-input" type="email" name="email" placeholder="Email" />
+                </div>
+                <input class="profile-input" type="tel" name="telefone" placeholder="Número de Telefone (Opcional)" />
+                <textarea class="profile-input" name="mensagem" placeholder="Escreva sua mensagem" rows="10"></textarea>
               </div>
-              <input class="profile-input" type="tel" name="telefone" placeholder="Número de Telefone (Opcional)" />
-              <textarea class="profile-input" name="mensagem" placeholder="Escreva sua mensagem" rows="10"></textarea>
-            </div>
               <div class="profile-contact-footer">
                 <button type="submit" class="profile-button">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -442,10 +563,18 @@
           </ul>
 
           <div class="profile-social">
-            <a href="https://github.com/ryangs22" target="_blank" rel="noreferrer" style="animation-delay: 0s" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-            <a href="https://www.linkedin.com/in/ryangabrielss22/" target="_blank" rel="noreferrer" style="animation-delay: 0.3s" aria-label="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
-            <a href="https://www.instagram.com/ryangsilva__/" target="_blank" rel="noreferrer" style="animation-delay: 0.6s" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i></a>
-            <a href="https://wa.me/5582993400909" target="_blank" rel="noreferrer" style="animation-delay: 0.9s" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
+            <a href="https://github.com/ryangs22" target="_blank" rel="noreferrer" style="animation-delay: 0s" aria-label="GitHub">
+              <i class="bx bxl-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/ryangabrielss22/" target="_blank" rel="noreferrer" style="animation-delay: 0.3s" aria-label="LinkedIn">
+              <i class="bx bxl-linkedin-square"></i>
+            </a>
+            <a href="https://www.instagram.com/ryangsilva__/" target="_blank" rel="noreferrer" style="animation-delay: 0.6s" aria-label="Instagram">
+              <i class="bx bxl-instagram-alt"></i>
+            </a>
+            <a href="https://wa.me/5582993400909" target="_blank" rel="noreferrer" style="animation-delay: 0.9s" aria-label="WhatsApp">
+              <i class="bx bxl-whatsapp"></i>
+            </a>
           </div>
         </div>
 
@@ -454,7 +583,10 @@
 
       <!-- Voltar ao topo -->
       <button class="profile-back-top" id="profile-back-top" aria-label="Voltar ao topo">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12 7-7 7 7" />
+          <path d="M12 19V5" />
+        </svg>
       </button>
     </div>
 
@@ -463,16 +595,16 @@
       <div class="profile-modal-card">
         <div class="profile-modal-icon">
           <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-            <line x1="12" y1="9" x2="12" y2="13"/>
-            <line x1="12" y1="17" x2="12.01" y2="17"/>
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
           </svg>
         </div>
-        
+
         <h4 id="profile-modal-title" class="profile-modal-title-grad"></h4>
-        
+
         <p id="profile-modal-message"></p>
-        
+
         <button id="profile-modal-btn" class="profile-modal-btn-main">
           <span class="btn-text">Entendido</span>
           <span class="btn-icon">&times;</span>
@@ -485,5 +617,6 @@
     <script src="javascript/pillPixelEngine.js" defer></script>
     <script src="javascript/projects.js" defer></script>
     <script src="javascript/contact.js" defer></script>
+    <script src="javascript/theme.js" defer></script>
   </body>
 </html>
