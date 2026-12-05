@@ -20,6 +20,15 @@
   </head>
 
   <body>
+    <!-- Dentro de <div class="portfolio">, logo DEPOIS do bloco <div class="profile-background-layer"> ... </div>
+     (e remova o <div class="dragon-bg"> que está antes do .portfolio) -->
+    <div class="dragon-bg" id="dragon-bg" aria-hidden="true">
+      <img class="dragon-seg" data-seg="head"  src="public/images/dragao-head.webp"    alt="" decoding="async">
+      <img class="dragon-seg" data-seg="a"     src="public/images/dragao-corpo-a.webp" alt="" decoding="async">
+      <img class="dragon-seg" data-seg="b"     src="public/images/dragao-corpo-b.webp" alt="" decoding="async">
+      <img class="dragon-seg" data-seg="tail"  src="public/images/dragao-cauda.webp"   alt="" decoding="async">
+    </div>
+
     <div class="portfolio">
       <!-- Fundo animado -->
       <div class="profile-background-layer" aria-hidden="true">
@@ -472,6 +481,7 @@
     </div>
 
     <script src="javascript/main.js" defer></script>
+    <script src="javascript/dragon.js" defer></script>
     <script src="javascript/pillPixelEngine.js" defer></script>
     <script src="javascript/projects.js" defer></script>
     <script src="javascript/contact.js" defer></script>
