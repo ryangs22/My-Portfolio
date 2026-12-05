@@ -456,25 +456,28 @@ html[data-theme="light"] .dragon-bg.ready {
   }
 }
 
+/* =====================================================================
+   ANIMAÇÃO DE PINTURA (View Transitions)
+   ===================================================================== */
 @property --pa {
   syntax: "<percentage>";
   inherits: false;
-  initial-value: -8%;
+  initial-value: -18%;
 }
 
 @property --pb {
   syntax: "<percentage>";
   inherits: false;
-  initial-value: -8%;
+  initial-value: -18%;
 }
 
 @property --pc {
   syntax: "<percentage>";
   inherits: false;
-  initial-value: -8%;
+  initial-value: -18%;
 }
 
-/* Desativa transitions CSS durante a captura do print para nenhum ícone ficar pela metade */
+/* Impede que transitions CSS capturem os ícones em opacity: 0 ou cor intermediária */
 html.is-theme-switching *,
 html.is-theme-switching *::before,
 html.is-theme-switching *::after {
@@ -495,91 +498,59 @@ html.is-theme-switching *::after {
   z-index: 2;
   --ang: 135deg;
   -webkit-mask-image:
-    linear-gradient(calc(var(--ang) - 8deg), #000 var(--pa), transparent calc(var(--pa) + 5%)),
-    linear-gradient(var(--ang), #000 var(--pb), transparent calc(var(--pb) + 4%)),
-    linear-gradient(calc(var(--ang) + 9deg), #000 var(--pc), transparent calc(var(--pc) + 6%));
+    linear-gradient(calc(var(--ang) - 8deg), #000 var(--pa), transparent calc(var(--pa) + 16%)),
+    linear-gradient(var(--ang), #000 var(--pb), transparent calc(var(--pb) + 12%)),
+    linear-gradient(calc(var(--ang) + 9deg), #000 var(--pc), transparent calc(var(--pc) + 18%));
   mask-image:
-    linear-gradient(calc(var(--ang) - 8deg), #000 var(--pa), transparent calc(var(--pa) + 5%)),
-    linear-gradient(var(--ang), #000 var(--pb), transparent calc(var(--pb) + 4%)),
-    linear-gradient(calc(var(--ang) + 9deg), #000 var(--pc), transparent calc(var(--pc) + 6%));
+    linear-gradient(calc(var(--ang) - 8deg), #000 var(--pa), transparent calc(var(--pa) + 16%)),
+    linear-gradient(var(--ang), #000 var(--pb), transparent calc(var(--pb) + 12%)),
+    linear-gradient(calc(var(--ang) + 9deg), #000 var(--pc), transparent calc(var(--pc) + 18%));
   animation:
-    theme-paint-a 0.75s cubic-bezier(0.55, 0.05, 0.3, 1) forwards,
-    theme-paint-b 0.85s cubic-bezier(0.55, 0.05, 0.3, 1) forwards,
-    theme-paint-c 0.95s cubic-bezier(0.55, 0.05, 0.3, 1) forwards;
+    theme-paint-a 0.95s cubic-bezier(0.55, 0.05, 0.3, 1) forwards,
+    theme-paint-b 1.1s cubic-bezier(0.55, 0.05, 0.3, 1) forwards,
+    theme-paint-c 1.25s cubic-bezier(0.55, 0.05, 0.3, 1) forwards;
 }
 
-/* ao voltar, a tinta vem do lado oposto (de baixo-direita pra cima-esquerda) */
+/* Ao voltar para o escuro, a pintura vem do lado oposto */
 html[data-paint="rev"]::view-transition-new(root) {
   --ang: 315deg;
 }
 
 @keyframes theme-paint-a {
   from {
-    --pa: -8%;
+    --pa: -18%;
   }
   to {
-    --pa: 108%;
+    --pa: 120%;
   }
 }
 
 @keyframes theme-paint-b {
   from {
-    --pb: -8%;
+    --pb: -18%;
   }
   to {
-    --pb: 108%;
+    --pb: 120%;
   }
 }
 
 @keyframes theme-paint-c {
   from {
-    --pc: -8%;
+    --pc: -18%;
   }
   to {
-    --pc: 108%;
+    --pc: 120%;
   }
 }
 
-/* Pílula inteira (3 barras + botão de tema) fica fixa por cima e faz varredura sólida sem sumir */
-.profile-pill {
-  view-transition-name: site-pill;
-}
-
-::view-transition-group(site-pill) {
-  z-index: 3;
-}
-
-::view-transition-old(site-pill),
-::view-transition-new(site-pill) {
-  animation: none;
-  mix-blend-mode: normal;
-  opacity: 1;
-}
-
-::view-transition-new(site-pill) {
-  animation: pill-wipe-fwd 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-html[data-paint="rev"]::view-transition-new(site-pill) {
-  animation-name: pill-wipe-rev;
-}
-
-@keyframes pill-wipe-fwd {
-  from {
-    clip-path: inset(-20px 100% -20px -20px);
-  }
-  to {
-    clip-path: inset(-20px -20px -20px -20px);
-  }
-}
-
-@keyframes pill-wipe-rev {
-  from {
-    clip-path: inset(-20px -20px -20px 100%);
-  }
-  to {
-    clip-path: inset(-20px -20px -20px -20px);
-  }
+/* Navegador sem View Transitions: troca com um fade curto */
+html.theme-fade,
+html.theme-fade * {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
