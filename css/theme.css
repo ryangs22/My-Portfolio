@@ -275,6 +275,12 @@ html[data-theme="light"] .profile-button-outline {
   color: var(--profile-red);
 }
 
+html[data-theme="light"] .profile-button-outline:hover,
+html[data-theme="light"] .profile-button-outline:focus-visible,
+html[data-theme="light"] .profile-button-outline:active {
+  color: #fff;
+}
+
 html[data-theme="light"] .profile-eyebrow,
 html[data-theme="light"] .profile-status-badge {
   color: var(--profile-red-soft);
