@@ -169,39 +169,20 @@
         pills.push(state);
       }
 
-      var hasIO = "IntersectionObserver" in window;
       var group = {
         el: container,
         tags: container.querySelector(".profile-project-tags") || container,
         deck: container.closest(".profile-deck-card"),
         pills: pills,
         cycleStart: null,
-        visible: !hasIO,
-        cache: {},
-        io: null
+        cache: {}
       };
-
-      if (hasIO) {
-        // visibilidade do PRÓPRIO bloco (antes era a seção inteira)
-        group.io = new IntersectionObserver((entries) => {
-          group.visible = entries[entries.length - 1].isIntersecting;
-          if (group.visible) {
-            this.kick();
-          }
-        }, { threshold: 0 });
-
-        group.io.observe(container);
-      }
 
       this.resetGroup(group);
       this.groups.set(container, group);
     }
 
     removeGroup(el, group) {
-      if (group.io) {
-        group.io.disconnect();
-      }
-
       if (this.resizeObserver) {
         group.pills.forEach((s) => {
           this.resizeObserver.unobserve(s.el);
@@ -293,10 +274,6 @@
     }
 
     isReady(group) {
-      if (!group.visible) {
-        return false;
-      }
-
       if (group.deck && group.deck.classList.contains("is-pending")) {
         return false;
       }
@@ -393,12 +370,16 @@
       this.setVar(group, group.tags, "--pill-border", "rgba(" + bR + ", " + bG + ", " + bB + ", " + bA + ")");
 
       for (var i = 0; i < group.pills.length; i++) {
-        this.drawPill(group.pills[i], t, now);
+        var state = group.pills[i];
+        if (!state.w || !state.cells.length) {
+          this.resizePill(state);
+        }
+        this.drawPill(state, t, now);
       }
     }
 
     kick() {
-      if (!this.raf) {
+      if (!this.raf && this.groups.size > 0) {
         this.raf = requestAnimationFrame(this.loop);
       }
     }
@@ -406,26 +387,17 @@
     loop(now) {
       this.raf = 0;
 
+      if (this.groups.size === 0) {
+        return;
+      }
+
       var doWork = now - this.lastFrame >= FRAME_MS - 1;
       if (doWork) {
         this.lastFrame = now;
       }
 
-      var anyVisible = false;
       this.groups.forEach((group) => {
-        if (!group.visible) {
-          if (group.cycleStart !== null) {
-            this.resetGroup(group);
-          }
-          return;
-        }
-
-        anyVisible = true;
-
         if (!this.isReady(group)) {
-          if (group.cycleStart !== null) {
-            this.resetGroup(group);
-          }
           return;
         }
 
@@ -434,10 +406,7 @@
         }
       });
 
-      // nada visível: para o rAF (o IntersectionObserver religa)
-      if (anyVisible) {
-        this.raf = requestAnimationFrame(this.loop);
-      }
+      this.raf = requestAnimationFrame(this.loop);
     }
   }
 
