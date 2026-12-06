@@ -73,8 +73,6 @@
         this.mutationObserver.observe(root, { childList: true, subtree: true });
       });
 
-      // Sem listener de "resize": no mobile ele dispara a cada barra de
-      // endereço que aparece/some. O ResizeObserver cuida disso.
       window.addEventListener("orientationchange", () => setTimeout(this.refreshAll, 250), { passive: true });
       window.addEventListener("pageshow", () => setTimeout(this.refreshAll, 150), { passive: true });
       window.addEventListener("load", () => setTimeout(this.refreshAll, 150), { passive: true });
@@ -144,9 +142,17 @@
           pill.insertBefore(canvas, pill.firstChild);
         }
 
+        // Garante que o canvas ocupe 100% da área interna da pílula sem deslocamento
+        canvas.style.position = "absolute";
+        canvas.style.top = "0";
+        canvas.style.left = "0";
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
+        canvas.style.pointerEvents = "none";
+
         var ctx = canvas.getContext && canvas.getContext("2d");
         if (!ctx) {
-          continue; // sem canvas: a pílula continua visível, só sem o efeito
+          continue;
         }
 
         var state = {
@@ -194,8 +200,8 @@
     }
 
     resizePill(state) {
-      var w = Math.max(0, state.el.clientWidth - 2);
-      var h = Math.max(0, state.el.clientHeight - 2);
+      var w = state.el.clientWidth;
+      var h = state.el.clientHeight;
 
       if (w <= 1 || h <= 1) {
         return;
@@ -238,7 +244,6 @@
       state.cells = cells;
     }
 
-    // só escreve a custom property se o valor mudou
     setVar(group, el, name, value) {
       if (group.cache[name] === value) {
         return;
@@ -264,12 +269,12 @@
     }
 
     clearPill(state) {
-      if (!state.drawn || !state.w) {
+      if (!state.drawn || !state.canvas.width) {
         return;
       }
 
-      state.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      state.ctx.clearRect(0, 0, state.w, state.h);
+      state.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      state.ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
       state.drawn = false;
     }
 
@@ -294,8 +299,9 @@
       var ctx = state.ctx;
       var cells = state.cells;
 
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      ctx.clearRect(0, 0, state.w, state.h);
       state.drawn = true;
 
       for (var i = 0; i < cells.length; i++) {
@@ -354,7 +360,6 @@
       var c0 = L ? [74, 22, 32] : [138, 138, 153];
       var b0 = L ? [150, 38, 48, 0.36] : [255, 255, 255, 0.14];
 
-      // no pico do efeito o texto vira branco (as pílulas ficam escuras/pixeladas)
       var r = Math.round(c0[0] + glowP * (255 - c0[0]));
       var g = Math.round(c0[1] + glowP * (255 - c0[1]));
       var b = Math.round(c0[2] + glowP * (255 - c0[2]));
@@ -363,8 +368,6 @@
       var bB = Math.round(b0[2] + glowP * (125 - b0[2]));
       var bA = (b0[3] + glowP * (0.90 - b0[3])).toFixed(2);
 
-      // variáveis do glow ficam só no container das tags
-      // (invalida estilo de ~10 pílulas, não do card inteiro)
       this.setVar(group, group.tags, "--glow-p", glowP.toFixed(2));
       this.setVar(group, group.tags, "--pill-color", "rgb(" + r + ", " + g + ", " + b + ")");
       this.setVar(group, group.tags, "--pill-border", "rgba(" + bR + ", " + bG + ", " + bB + ", " + bA + ")");
