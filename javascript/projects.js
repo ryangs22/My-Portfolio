@@ -364,6 +364,7 @@ function onBreakpointChange() {
     renderMobileProject();
   } else if (stageCard && !stageBusy && renderedIndex !== globalProjectIndex) {
     fillStage(globalProjectIndex);
+    stageCard.classList.add("is-settled");
   }
 }
 
@@ -390,7 +391,6 @@ var stageGalleryIndex = 0;     // foto atual da galeria do card
 var stageBusy = false;         // true enquanto uma animação está rodando
 var stageDir = 1;              // última direção pedida (1 = próximo, -1 = anterior)
 var stageInView = false;       // a vitrine está visível na tela?
-var stageNeedsIntro = true;    // precisa tocar a revelação ao entrar na seção?
 var isDragActive = false;
 var blockClickAfterDrag = false;
 var preloadedPhotos = {};
@@ -517,15 +517,16 @@ function generateStageHTML(project) {
 function buildStage() {
   if (stageCard || !profileDeckElement) return;
 
-  // Nasce escondido (is-pending): a revelação diagonal o "constrói" quando a seção entra na tela.
+  // Já inicia renderizado e visível desde o carregamento da página.
   profileDeckElement.innerHTML =
-    '<article class="profile-deck-card is-pending">' +
+    '<article class="profile-deck-card is-settled">' +
       '<div class="profile-card-content"></div>' +
       '<span class="profile-reveal-glow" aria-hidden="true"></span>' +
     '</article>';
 
   stageCard = profileDeckElement.firstElementChild;
   fillStage(globalProjectIndex);
+  stageCard.classList.add("is-settled");
 }
 
 function fillStage(index) {
@@ -648,19 +649,6 @@ function playReveal(dir, withFlip, done) {
   Promise.all(anims.map(animDone)).then(finish, finish);
 }
 
-// Espera a 1ª imagem do card decodificar antes de revelar (evita travada no meio da animação).
-function whenStageImageReady(cb) {
-  var img = stageCard.querySelector(".profile-gallery-img");
-  var called = false;
-  function go() { if (called) return; called = true; cb(); }
-  if (img && img.decode) {
-    img.decode().then(go, go);
-    setTimeout(go, 450);
-  } else {
-    go();
-  }
-}
-
 function finishStage() {
   stageBusy = false;
 
@@ -673,11 +661,7 @@ function finishStage() {
     fillStage(globalProjectIndex);
   }
 
-  if (stageInView) {
-    stageCard.classList.add("is-settled");
-  } else {
-    stageCard.classList.add("is-pending");
-  }
+  stageCard.classList.add("is-settled");
 }
 
 function runTransition(dir) {
@@ -709,61 +693,30 @@ function transitionDesktop(delta) {
   stageDir = delta > 0 ? 1 : -1;
 
   if (!desktopMQ.matches || reduceMotionMQ.matches || !stageCard.animate) {
-    if (!stageBusy) fillStage(globalProjectIndex);
+    if (!stageBusy) {
+      fillStage(globalProjectIndex);
+      stageCard.classList.add("is-settled");
+    }
     return;
   }
 
   if (stageBusy) return;
-  if (stageCard.classList.contains("is-pending")) {
-    fillStage(globalProjectIndex);
-    return;
-  }
-
   runTransition(stageDir);
-}
-
-function playIntro() {
-  if (!stageCard || stageBusy) return;
-
-  stageNeedsIntro = false;
-  if (renderedIndex !== globalProjectIndex) fillStage(globalProjectIndex);
-
-  if (!stageCard.animate) {
-    stageCard.classList.remove("is-pending");
-    stageCard.classList.add("is-settled");
-    return;
-  }
-
-  stageBusy = true;
-  whenStageImageReady(function () { playReveal(1, false, finishStage); });
 }
 
 function initStageObserver() {
   if (!profileDeckElement || !stageCard) return;
 
-  if (!("IntersectionObserver" in window) || reduceMotionMQ.matches) {
+  if (!("IntersectionObserver" in window)) {
     stageInView = true;
-    stageNeedsIntro = false;
-    stageCard.classList.remove("is-pending");
-    stageCard.classList.add("is-settled");
     return;
   }
 
   var stageObserver = new IntersectionObserver(function (entries) {
     var e = entries[entries.length - 1];
+    stageInView = e.isIntersecting;
     profileDeckElement.classList.toggle("is-paused", !e.isIntersecting);
-
-    if (e.intersectionRatio >= 0.3) {
-      if (!stageInView) {
-        stageInView = true;
-        if (stageNeedsIntro) playIntro();
-      }
-    } else if (e.intersectionRatio < 0.02) {
-      stageInView = false;
-      stageNeedsIntro = true;
-      if (!stageBusy) stageCard.classList.add("is-pending");
-    }
-  }, { threshold: [0, 0.02, 0.3] });
+  }, { threshold: 0.1 });
 
   stageObserver.observe(profileDeckElement);
 }
@@ -795,10 +748,10 @@ if (profileDeckElement) {
   });
 
   function stepStageGallery(d) {
-  var total = PROJECTS[renderedIndex].photos.length;
-  stageGalleryIndex = (stageGalleryIndex + d + total) % total;
-  renderStageGallery();
-}
+    var total = PROJECTS[renderedIndex].photos.length;
+    stageGalleryIndex = (stageGalleryIndex + d + total) % total;
+    renderStageGallery();
+  }
 
   var dragStartX = null, dragStartY = null;
 
