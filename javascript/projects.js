@@ -35,8 +35,8 @@ var PROJECT_IMAGES = {
   sentient3: "public/images/sentient/Sentient3.png",
   sentient4: "public/images/sentient/Sentient4.png",
   sentient5: "public/images/sentient/Sentient5.png",
-  solace1: "public/images/solace/Solace1.png",
-  solace2: "public/images/solace/Solace2.png",
+  solace1: "public/images/solace/SOLACE1.png",
+  solace2: "public/images/solace/SOLACE2.png",
   relic1: "public/images/relic/RelicLogoDark.png",
 };
 
