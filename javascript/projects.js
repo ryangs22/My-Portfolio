@@ -62,6 +62,27 @@ var PROJECTS = [
     ],
   },
   {
+    title: "Matterhorn",
+    text: "",
+    tags: ["Em Breve"],
+    kanji: "峰",
+    photos: [PROJECT_IMAGES.embreve],
+    links: [
+      { label: "Site Em Planejamento (IDEAÇÃO)", href: "#projects" }
+    ],
+  },
+  {
+    title: "RGS Portfolio",
+    text: "Aqui você verá um pouco sobre mim, meus projetos, minhas skills, além de poder entrar em contato comigo.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    kanji: "私",
+    photos: [PROJECT_IMAGES.portfolio1, PROJECT_IMAGES.portfolio2, PROJECT_IMAGES.portfolio3, PROJECT_IMAGES.portfolio4, PROJECT_IMAGES.portfolio5],
+    links: [
+      { label: "Ir para o Site", href: "#home" },
+      { label: "Ver Repositório", href: "https://github.com/ryangs22/My-Portfolio" }
+    ],
+  },
+  /* {
     title: "RELIC",
     text: "Plataforma SaaS de E-Learning focada no ensino de programação com temática em pixel-art, dashboard personalizado com progresso de XP e Code Playground integrado",
     tags: ["SaaS", "Next.Js", "React", "Tailwind CSS", "TypeScript", "Neon PostgreSQL", "Clerk", "Drizzle ORM", "CodeRabbit AI"],
@@ -69,8 +90,8 @@ var PROJECTS = [
     photos: [PROJECT_IMAGES.relic1],
     links: [
       { label: "Site Em Desenvolvimento", href: "https://github.com/ryangs22/RELIC" }
-    ],
-  },
+      ],
+      }, */
   {
     title: "NEXKEY",
     text: "Projeto de Criptografia RSA com inverso modular e números primos (Encriptar e Desencriptar mensagens). Projeto da matéria de Matemática Discreta (UFAL)",
@@ -110,27 +131,6 @@ var PROJECTS = [
     photos: [PROJECT_IMAGES.satsolver1, PROJECT_IMAGES.satsolver2, PROJECT_IMAGES.satsolver3],
     links: [
       { label: "Ver Repositório", href: "https://github.com/ryangs22/Estrutura-de-Dados/tree/main/Sat-Solver" }
-    ],
-  },
-  {
-    title: "Matterhorn",
-    text: "",
-    tags: ["Em Breve"],
-    kanji: "峰",
-    photos: [PROJECT_IMAGES.embreve],
-    links: [
-      { label: "Site Em Planejamento (IDEAÇÃO)", href: "#projects" }
-    ],
-  },
-  {
-    title: "RGS Portfolio",
-    text: "Aqui você verá um pouco sobre mim, meus projetos, minhas skills, além de poder entrar em contato comigo.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    kanji: "私",
-    photos: [PROJECT_IMAGES.portfolio1, PROJECT_IMAGES.portfolio2, PROJECT_IMAGES.portfolio3, PROJECT_IMAGES.portfolio4, PROJECT_IMAGES.portfolio5],
-    links: [
-      { label: "Ir para o Site", href: "#home" },
-      { label: "Ver Repositório", href: "https://github.com/ryangs22/My-Portfolio" }
     ],
   },
   {
