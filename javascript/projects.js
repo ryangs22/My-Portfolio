@@ -35,6 +35,8 @@ var PROJECT_IMAGES = {
   sentient3: "public/images/sentient/Sentient3.png",
   sentient4: "public/images/sentient/Sentient4.png",
   sentient5: "public/images/sentient/Sentient5.png",
+  solace1: "public/images/solace/Solace1.png",
+  solace2: "public/images/solace/Solace2.png",
   relic1: "public/images/relic/RelicLogoDark.png",
 };
 
@@ -63,10 +65,10 @@ var PROJECTS = [
   },
   {
     title: "SOLACE",
-    text: "Plataforma de triagem preventiva e análise preditiva de saúde mental, qualidade do sono e sobrecarga emocional utilizando Machine Learning (XGBoost, NLP e SHAP) para identificar fatores de risco e simular cenários de bem-estar.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Python (FastAPI)", "Scikit-Learn", "XGBoost", "SHAP", "Pandas", "NumPy", "Seaborn", "Matplotlib"],
+    text: "Plataforma de triagem preventiva e análise preditiva de saúde mental e psicológica, qualidade do sono e sobrecarga emocional utilizando Machine Learning (XGBoost, NLP e SHAP) para identificar fatores de risco e simular cenários de bem-estar.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Python (FastAPI)", "Scikit-Learn", "XGBoost", "SHAP", "Pandas", "NumPy", "Seaborn", "Matplotlib"],
     kanji: "慰",
-    photos: [PROJECT_IMAGES.embreve],
+    photos: [PROJECT_IMAGES.solace2, PROJECT_IMAGES.solace1],
     links: [
       { label: "Site Em Desenvolvimento", href: "#projects" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/Solace" }
