@@ -59,7 +59,7 @@ var PROJECTS = [
     kanji: "星",
     photos: [PROJECT_IMAGES.auroraLogo, PROJECT_IMAGES.auroraLoginPage, PROJECT_IMAGES.aurora1, PROJECT_IMAGES.aurora2, PROJECT_IMAGES.aurora3, PROJECT_IMAGES.aurora4, PROJECT_IMAGES.aurora5, PROJECT_IMAGES.aurora6, PROJECT_IMAGES.aurora7, PROJECT_IMAGES.aurora8, PROJECT_IMAGES.aurora9, PROJECT_IMAGES.aurora10, PROJECT_IMAGES.aurora11],
     links: [
-      { label: "Site Em Manutenção", href: "#projects" },
+      { label: "Ir para o Site", href: "https://aurora-gametracker.vercel.app/" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/aurora-Gametracker" }
     ],
   },
