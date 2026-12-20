@@ -37,7 +37,7 @@ var PROJECT_IMAGES = {
   sentient5: "public/images/sentient/Sentient5.png",
   solace1: "public/images/solace/SOLACE1.png",
   solace2: "public/images/solace/SOLACE2.png",
-  relic1: "public/images/relic/RelicLogoDark.png",
+  //relic1: "public/images/relic/RelicLogoDark.png",
 };
 
 var PROJECTS = [
@@ -72,6 +72,17 @@ var PROJECTS = [
     links: [
       { label: "Site Em Desenvolvimento", href: "#projects" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/Solace" }
+    ],
+  },
+  {
+    title: "DelHess",
+    text: "Plataforma Full Stack para Cálculo 1 ao 4 que une motor simbólico (SymPy) e IA para explicações passo a passo, gráficos e regiões 3D, troca de coordenadas, laboratório visual de teoremas, corretor de rascunhos, simulados e geração de exercícios.",
+    tags: ["Next.js", "TypeScript", "Three.js", "KaTeX", "Python (FastAPI)", "SymPy", "PostgreSQL (Neon)", "Prisma", "Gemini AI", "Vercel AI SDK"],
+    kanji: "鞍",
+    photos: [PROJECT_IMAGES.embreve],
+    links: [
+      { label: "Site Em Desenvolvimento", href: "#projects" },
+      { label: "Ver Repositório", href: "https://github.com/ryangs22/DelHess" }
     ],
   },
   {
