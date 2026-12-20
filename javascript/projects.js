@@ -82,7 +82,7 @@ var PROJECTS = [
     photos: [PROJECT_IMAGES.embreve],
     links: [
       { label: "Site Em Desenvolvimento", href: "#projects" },
-      { label: "Ver Repositório", href: "https://github.com/ryangs22/∫tokes" }
+      { label: "Ver Repositório", href: "https://github.com/ryangs22/Stokes" }
     ],
   },
   {
