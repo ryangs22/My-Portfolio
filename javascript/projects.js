@@ -43,14 +43,14 @@ var PROJECT_IMAGES = {
 
 var PROJECTS = [
   {
-    title: "Sentient",
-    text: "Plataforma SaaS Full Stack com agentes de IA integrados em um workspace colaborativo, utilizando canvas interativo (tldraw), edição de documentos estilo Notion, IA com Gemini e Vercel AI SDK, autenticação, billing e tempo real.",
-    tags: ["SAAS", "React", "TypeScript", "Next.js", "Tailwind CSS", "Supabase", "Prisma", "Shadcn UI", "Canvas (tldraw)", "Vercel AI SDK"],
-    kanji: "脳",
-    photos: [PROJECT_IMAGES.sentientLogo, PROJECT_IMAGES.sentient1, PROJECT_IMAGES.sentient2, PROJECT_IMAGES.sentient3, PROJECT_IMAGES.sentient4, PROJECT_IMAGES.sentient5],
+    title: "DelHess",
+    text: "Plataforma Full Stack para Cálculo 1 ao 4 que une motor simbólico (SymPy) e IA para explicações passo a passo, gráficos e regiões 3D, troca de coordenadas, laboratório visual de teoremas, corretor de rascunhos, simulados e geração de exercícios.",
+    tags: ["Next.js", "TypeScript", "Three.js", "KaTeX", "Python (FastAPI)", "SymPy", "PostgreSQL (Neon)", "Prisma", "Gemini AI"],
+    kanji: "鞍",
+    photos: [PROJECT_IMAGES.delhess1],
     links: [
       { label: "Site Em Desenvolvimento", href: "#projects" },
-      { label: "Ver Repositório", href: "https://github.com/ryangs22/Sentient" }
+      { label: "Ver Repositório", href: "https://github.com/ryangs22/DelHess" }
     ],
   },
   {
@@ -65,6 +65,17 @@ var PROJECTS = [
     ],
   },
   {
+    title: "Sentient",
+    text: "Plataforma SaaS Full Stack com agentes de IA integrados em um workspace colaborativo, utilizando canvas interativo (tldraw), edição de documentos estilo Notion, IA com Gemini e Vercel AI SDK, autenticação, billing e tempo real.",
+    tags: ["SAAS", "React", "TypeScript", "Next.js", "Tailwind CSS", "Supabase", "Prisma", "Shadcn UI", "Canvas (tldraw)", "Vercel AI SDK"],
+    kanji: "脳",
+    photos: [PROJECT_IMAGES.sentientLogo, PROJECT_IMAGES.sentient1, PROJECT_IMAGES.sentient2, PROJECT_IMAGES.sentient3, PROJECT_IMAGES.sentient4, PROJECT_IMAGES.sentient5],
+    links: [
+      { label: "Site Em Desenvolvimento", href: "#projects" },
+      { label: "Ver Repositório", href: "https://github.com/ryangs22/Sentient" }
+    ],
+  },
+  {
     title: "SOLACE",
     text: "Plataforma de triagem preventiva e análise preditiva de saúde mental e psicológica, qualidade do sono e sobrecarga emocional utilizando Machine Learning (XGBoost, NLP e SHAP) para identificar fatores de risco e simular cenários de bem-estar.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Python (FastAPI)", "Scikit-Learn", "XGBoost", "SHAP", "Pandas", "NumPy", "Seaborn", "Matplotlib"],
@@ -73,17 +84,6 @@ var PROJECTS = [
     links: [
       { label: "Site Em Desenvolvimento", href: "#projects" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/Solace" }
-    ],
-  },
-  {
-    title: "DelHess",
-    text: "Plataforma Full Stack para Cálculo 1 ao 4 que une motor simbólico (SymPy) e IA para explicações passo a passo, gráficos e regiões 3D, troca de coordenadas, laboratório visual de teoremas, corretor de rascunhos, simulados e geração de exercícios.",
-    tags: ["Next.js", "TypeScript", "Three.js", "KaTeX", "Python (FastAPI)", "SymPy", "PostgreSQL (Neon)", "Prisma", "Gemini AI"],
-    kanji: "鞍",
-    photos: [PROJECT_IMAGES.delhess1],
-    links: [
-      { label: "Site Em Desenvolvimento", href: "#projects" },
-      { label: "Ver Repositório", href: "https://github.com/ryangs22/DelHess" }
     ],
   },
   {
