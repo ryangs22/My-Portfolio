@@ -54,6 +54,17 @@ var PROJECTS = [
     ],
   },
   {
+    title: "SOLACE",
+    text: "Plataforma de triagem preventiva e análise preditiva de saúde mental e psicológica, qualidade do sono e sobrecarga emocional utilizando Machine Learning (XGBoost, NLP e SHAP) para identificar fatores de risco e simular cenários de bem-estar.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Python (FastAPI)", "Scikit-Learn", "XGBoost", "SHAP", "Pandas", "NumPy", "Seaborn", "Matplotlib"],
+    kanji: "慰",
+    photos: [PROJECT_IMAGES.solace2, PROJECT_IMAGES.solace1],
+    links: [
+      { label: "Site Em Desenvolvimento", href: "#projects" },
+      { label: "Ver Repositório", href: "https://github.com/ryangs22/Solace" }
+    ],
+  },
+  {
     title: "AURORA",
     text: "GameTracker moderno de fácil utilização, estilizado com tema espacial e dinâmico utilizando Full Stack, IGDB API e Banco de Dados Neon. Projeto da matéria de Projeto de Software (UFAL)",
     tags: ["HTML", "Tailwind CSS", "JavaScript", "React", "Python", "Neon (PostgreSQL)", "IGDB API"],
@@ -73,17 +84,6 @@ var PROJECTS = [
     links: [
       { label: "Ir para o Site", href: "https://sentientworkspace.vercel.app/" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/Sentient" }
-    ],
-  },
-  {
-    title: "SOLACE",
-    text: "Plataforma de triagem preventiva e análise preditiva de saúde mental e psicológica, qualidade do sono e sobrecarga emocional utilizando Machine Learning (XGBoost, NLP e SHAP) para identificar fatores de risco e simular cenários de bem-estar.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Python (FastAPI)", "Scikit-Learn", "XGBoost", "SHAP", "Pandas", "NumPy", "Seaborn", "Matplotlib"],
-    kanji: "慰",
-    photos: [PROJECT_IMAGES.solace2, PROJECT_IMAGES.solace1],
-    links: [
-      { label: "Site Em Desenvolvimento", href: "#projects" },
-      { label: "Ver Repositório", href: "https://github.com/ryangs22/Solace" }
     ],
   },
   {
