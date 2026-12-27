@@ -71,7 +71,7 @@ var PROJECTS = [
     kanji: "脳",
     photos: [PROJECT_IMAGES.sentientLogo, PROJECT_IMAGES.sentient1, PROJECT_IMAGES.sentient2, PROJECT_IMAGES.sentient3, PROJECT_IMAGES.sentient4, PROJECT_IMAGES.sentient5],
     links: [
-      { label: "Site Em Desenvolvimento", href: "#projects" },
+      { label: "Ir para o Site", href: "https://sentientworkspace.vercel.app/" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/Sentient" }
     ],
   },
