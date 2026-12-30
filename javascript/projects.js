@@ -37,7 +37,17 @@ var PROJECT_IMAGES = {
   sentient5: "public/images/sentient/Sentient5.png",
   solace1: "public/images/solace/SOLACE1.png",
   solace2: "public/images/solace/SOLACE2.png",
-  delhess1: "public/images/delhess/DelHessLogo.png",
+  delhessLogo: "public/images/delhess/DelHessLogo.png",
+  delhess1: "public/images/delhess/DelHess1.png",
+  delhess2: "public/images/delhess/DelHess2.png",
+  delhess3: "public/images/delhess/DelHess3.png",
+  delhess4: "public/images/delhess/DelHess4.png",
+  delhess5: "public/images/delhess/DelHess5.png",
+  delhess6: "public/images/delhess/DelHess6.png",
+  delhess7: "public/images/delhess/DelHess7.png",
+  delhess8: "public/images/delhess/DelHess8.png",
+  delhess9: "public/images/delhess/DelHess9.png",
+  delhess10: "public/images/delhess/DelHess10.png",
   //relic1: "public/images/relic/RelicLogoDark.png",
 };
 
@@ -47,7 +57,7 @@ var PROJECTS = [
     text: "Plataforma Full Stack para Cálculo 1 ao 4 que une motor simbólico (SymPy) e IA para explicações passo a passo, gráficos e regiões 3D, troca de coordenadas, laboratório visual de teoremas, corretor de rascunhos, simulados e geração de exercícios.",
     tags: ["Next.js", "TypeScript", "Three.js", "KaTeX", "Python (FastAPI)", "SymPy", "PostgreSQL (Neon)", "Prisma", "Gemini AI"],
     kanji: "鞍",
-    photos: [PROJECT_IMAGES.delhess1],
+    photos: [PROJECT_IMAGES.delhessLogo, PROJECT_IMAGES.delhess1, PROJECT_IMAGES.delhess2, PROJECT_IMAGES.delhess3, PROJECT_IMAGES.delhess4, PROJECT_IMAGES.delhess5, PROJECT_IMAGES.delhess6, PROJECT_IMAGES.delhess7, PROJECT_IMAGES.delhess8, PROJECT_IMAGES.delhess9, PROJECT_IMAGES.delhess10],
     links: [
       { label: "Site Em Desenvolvimento", href: "#projects" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/DelHess" }
