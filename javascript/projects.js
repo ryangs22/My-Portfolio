@@ -4,6 +4,11 @@ var PROJECT_IMAGES = {
   portfolio3: "public/images/portfolio/Portfolio3.png",
   portfolio4: "public/images/portfolio/Portfolio4.png",
   portfolio5: "public/images/portfolio/Portfolio5.png",
+  portfolio6: "public/images/portfolio/Portfolio6.png",
+  portfolio7: "public/images/portfolio/Portfolio7.png",
+  portfolio8: "public/images/portfolio/Portfolio8.png",
+  portfolio9: "public/images/portfolio/Portfolio9.png",
+  portfolio10: "public/images/portfolio/Portfolio10.png",
   auroraLogo: "public/images/aurora/AuroraLogo.png",
   auroraLoginPage: "public/images/aurora/AuroraLoginPage.png",
   aurora1: "public/images/aurora/Aurora1.png",
@@ -105,7 +110,7 @@ var PROJECTS = [
     text: "Aqui você verá um pouco sobre mim, meus projetos, minhas skills, além de poder entrar em contato comigo.",
     tags: ["HTML", "CSS", "JavaScript"],
     kanji: "私",
-    photos: [PROJECT_IMAGES.portfolio1, PROJECT_IMAGES.portfolio2, PROJECT_IMAGES.portfolio3, PROJECT_IMAGES.portfolio4, PROJECT_IMAGES.portfolio5],
+    photos: [PROJECT_IMAGES.portfolio1, PROJECT_IMAGES.portfolio2, PROJECT_IMAGES.portfolio3, PROJECT_IMAGES.portfolio4, PROJECT_IMAGES.portfolio5, PROJECT_IMAGES.portfolio6, PROJECT_IMAGES.portfolio7, PROJECT_IMAGES.portfolio8, PROJECT_IMAGES.portfolio9, PROJECT_IMAGES.portfolio10],
     links: [
       { label: "Ir para o Site", href: "#home" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/My-Portfolio" }
