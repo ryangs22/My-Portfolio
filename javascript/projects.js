@@ -35,6 +35,10 @@ var PROJECT_IMAGES = {
   sentient3: "public/images/sentient/Sentient3.png",
   sentient4: "public/images/sentient/Sentient4.png",
   sentient5: "public/images/sentient/Sentient5.png",
+  sentient6: "public/images/sentient/Sentient6.png",
+  sentient7: "public/images/sentient/Sentient7.png",
+  sentient8: "public/images/sentient/Sentient8.png",
+  sentient9: "public/images/sentient/Sentient9.png",
   solace1: "public/images/solace/SOLACE1.png",
   solace2: "public/images/solace/SOLACE2.png",
   delhessLogo: "public/images/delhess/DelHessLogo.png",
@@ -90,7 +94,7 @@ var PROJECTS = [
     text: "Plataforma SaaS Full Stack com agentes de IA integrados em um workspace colaborativo, utilizando canvas interativo (tldraw), edição de documentos estilo Notion, IA com Gemini e Vercel AI SDK, autenticação, billing e tempo real.",
     tags: ["SAAS", "React", "TypeScript", "Next.js", "Tailwind CSS", "Supabase", "Prisma", "Shadcn UI", "Canvas (tldraw)", "Vercel AI SDK"],
     kanji: "脳",
-    photos: [PROJECT_IMAGES.sentientLogo, PROJECT_IMAGES.sentient1, PROJECT_IMAGES.sentient2, PROJECT_IMAGES.sentient3, PROJECT_IMAGES.sentient4, PROJECT_IMAGES.sentient5],
+    photos: [PROJECT_IMAGES.sentientLogo, PROJECT_IMAGES.sentient1, PROJECT_IMAGES.sentient2, PROJECT_IMAGES.sentient3, PROJECT_IMAGES.sentient4, PROJECT_IMAGES.sentient5, PROJECT_IMAGES.sentient6, PROJECT_IMAGES.sentient7, PROJECT_IMAGES.sentient8, PROJECT_IMAGES.sentient9],
     links: [
       { label: "Ir para o Site", href: "https://sentientworkspace.vercel.app/" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/Sentient" }
