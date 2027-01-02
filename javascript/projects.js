@@ -57,6 +57,8 @@ var PROJECT_IMAGES = {
   delhess8: "public/images/delhess/DelHess8.png",
   delhess9: "public/images/delhess/DelHess9.png",
   delhess10: "public/images/delhess/DelHess10.png",
+  delhess11: "public/images/delhess/DelHess11.png",
+  delhess12: "public/images/delhess/DelHess12.png",
   //relic1: "public/images/relic/RelicLogoDark.png",
 };
 
@@ -66,7 +68,7 @@ var PROJECTS = [
     text: "Plataforma Full Stack para Cálculo 1 ao 4 que une motor simbólico (SymPy) e IA para explicações passo a passo, gráficos e regiões 3D, troca de coordenadas, laboratório visual de teoremas, corretor de rascunhos, simulados e geração de exercícios.",
     tags: ["Next.js", "TypeScript", "Three.js", "KaTeX", "Python (FastAPI)", "SymPy", "PostgreSQL (Neon)", "Prisma", "Gemini AI"],
     kanji: "鞍",
-    photos: [PROJECT_IMAGES.delhessLogo, PROJECT_IMAGES.delhess1, PROJECT_IMAGES.delhess2, PROJECT_IMAGES.delhess3, PROJECT_IMAGES.delhess4, PROJECT_IMAGES.delhess5, PROJECT_IMAGES.delhess6, PROJECT_IMAGES.delhess7, PROJECT_IMAGES.delhess8, PROJECT_IMAGES.delhess9, PROJECT_IMAGES.delhess10],
+    photos: [PROJECT_IMAGES.delhessLogo, PROJECT_IMAGES.delhess1, PROJECT_IMAGES.delhess11, PROJECT_IMAGES.delhess12, PROJECT_IMAGES.delhess2, PROJECT_IMAGES.delhess3, PROJECT_IMAGES.delhess4, PROJECT_IMAGES.delhess5, PROJECT_IMAGES.delhess6, PROJECT_IMAGES.delhess7, PROJECT_IMAGES.delhess8, PROJECT_IMAGES.delhess9, PROJECT_IMAGES.delhess10],
     links: [
       { label: "Site Em Desenvolvimento", href: "#projects" },
       { label: "Ver Repositório", href: "https://github.com/ryangs22/DelHess" }
